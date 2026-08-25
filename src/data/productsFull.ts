@@ -70,16 +70,6 @@ export const productsFull = [
     presentations: ["Galón", "Caneca x 5 galones"],
   },
   {
-    id: 6,
-    name: "Aseo General",
-    category: "Línea de Limpieza",
-    badge: "LÍNEA",
-    shortDescription: "Línea completa de productos de aseo multiuso.",
-    fullDescription: "Nuestra línea de aseo general incluye desengrasantes, multiusos y más, formulados para entornos industriales, comerciales y domésticos. Una solución integral para mantener espacios limpios con productos confiables y de calidad garantizada.",
-    image: "https://i.ibb.co/M5NVRsBG/images-1.jpg",
-    presentations: ["Galón", "Litro", "Presentación institucional"],
-  },
-  {
     id: 7,
     name: "Cintas Stretch",
     category: "Línea de empaque",

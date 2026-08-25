@@ -6,7 +6,7 @@ export const productsFull = [
     badge: "FABRICADO",
     shortDescription: "Paño industrial resistente para limpieza de maquinaria y talleres.",
     fullDescription: "Fabricamos nuestro propio Waipe tipo carpeta, un paño industrial de alta resistencia diseñado para las exigencias del sector industrial. Ideal para limpieza de maquinaria pesada, talleres mecánicos y superficies de alta demanda. Su textura absorbente y durabilidad lo convierten en la opción preferida de empresas que buscan calidad y rendimiento en cada jornada de trabajo.",
-    image: "https://i.ibb.co/JwwJQX7Z/Chat-GPT-Image-25-ago-2026-04-14-27-p-m.png",
+    image: "https://i.ibb.co/TCTt03C/Chat-GPT-Image-25-ago-2026-04-26-59-p-m.png",
     presentations: ["Bulto x 25kg"],
   },
   {

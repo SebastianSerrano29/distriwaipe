@@ -86,7 +86,7 @@ export const productsFull = [
     badge: "LÍNEA",
     shortDescription: "Línea de empaque.",
     fullDescription: "Stretch film (o película estirable) es una película plástica de polietileno de alta elongación utilizada principalmente para envolver, compactar y asegurar mercancías sobre estibas o palets.",
-    image: "https://i.ibb.co/3mr12zm3/1001600.png",
+    image: "https://i.ibb.co/BHQW3sSy/images-2.jpg",
     presentations: ["Estandar","Cualquier dimensión solicitar cotización"],
   },
 ];

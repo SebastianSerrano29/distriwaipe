@@ -79,4 +79,14 @@ export const productsFull = [
     image: "https://i.ibb.co/M5NVRsBG/images-1.jpg",
     presentations: ["Galón", "Litro", "Presentación institucional"],
   },
+  {
+    id: 7,
+    name: "Cintas Stretch",
+    category: "Línea de empaque",
+    badge: "LÍNEA",
+    shortDescription: "Línea de empaque.",
+    fullDescription: "Stretch film (o película estirable) es una película plástica de polietileno de alta elongación utilizada principalmente para envolver, compactar y asegurar mercancías sobre estibas o palets.",
+    image: "https://i.ibb.co/3mr12zm3/1001600.png",
+    presentations: ["Estandar","Cualquier dimensión solicitar cotización"],
+  },
 ];

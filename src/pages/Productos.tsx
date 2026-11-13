@@ -3,6 +3,7 @@ import { ArrowLeft, Menu, X } from "lucide-react";
 import { Link } from "react-router";
 import { productsFull } from "../data/productsFull";
 import WhatsAppButton from "../app/components/WhatsAppButton";
+import { productWhatsappLink } from "../app/whatsapp";
 
 export default function Productos() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -157,12 +158,22 @@ export default function Productos() {
                     </div>
                   </div>
 
-                  <Link
-                    to="/#contacto"
-                    className="inline-flex items-center gap-2 bg-primary hover:bg-accent text-white font-bold px-6 py-3 uppercase tracking-widest text-xs transition-colors"
-                  >
-                    Solicitar Cotización
-                  </Link>
+                  <div className="flex flex-wrap gap-3">
+                    <a
+                      href={productWhatsappLink(product.name)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-bold px-6 py-3 uppercase tracking-widest text-xs transition-colors"
+                    >
+                      Pedir por WhatsApp
+                    </a>
+                    <Link
+                      to="/#contacto"
+                      className="inline-flex items-center gap-2 bg-primary hover:bg-accent text-white font-bold px-6 py-3 uppercase tracking-widest text-xs transition-colors"
+                    >
+                      Solicitar Cotización
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}

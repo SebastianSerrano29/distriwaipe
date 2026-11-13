@@ -1,7 +1,7 @@
+import { whatsappLink } from "../whatsapp";
+
 export default function WhatsAppButton() {
-  const phoneNumber = "573148961094"; // Colombia +57
-  const message = "¡Hola! Quiero más información sobre sus productos.";
-  const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  const url = whatsappLink("¡Hola! Quiero más información sobre sus productos.");
 
   return (
     <a

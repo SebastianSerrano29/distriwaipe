@@ -2,6 +2,12 @@ import { useState, useEffect } from "react";
 import { Menu, X, Phone, Mail, MapPin, ChevronRight, ChevronDown, ArrowRight, Shield, Truck, Award, Clock } from "lucide-react";
 import WhatsAppButton from "./components/WhatsAppButton";
 import { Link } from "react-router";
+import { productsFull } from "../data/productsFull";
+import { whatsappLink, productWhatsappLink } from "./whatsapp";
+
+const productImages: Record<number, string> = Object.fromEntries(
+  productsFull.map((p) => [p.id, p.image])
+);
 
 const products = [
   {
@@ -145,8 +151,6 @@ export default function App() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const phoneNumber = "573148961094"; // Colombia +57
-
     const texto =
       `*Nueva solicitud de cotización*\n\n` +
       `*Nombre:* ${formData.nombre}\n` +
@@ -154,8 +158,7 @@ export default function App() {
       `*Teléfono:* ${formData.telefono}\n` +
       `*Mensaje:*\n${formData.mensaje}`;
 
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(texto)}`;
-    window.open(url, "_blank");
+    window.open(whatsappLink(texto), "_blank");
 
     setSubmitted(true);
     setTimeout(() => {
@@ -275,6 +278,7 @@ const navLinks = ["Inicio", "Productos", "Nosotros", "Preguntas", "Contacto"];
             <img
               src="https://i.ibb.co/YBBgGKzd/Chat-GPT-Image-14-ago-2026-08-33-01-a-m.png"
               alt="Planta industrial de fabricación"
+              fetchpriority="high"
               className="w-full h-full object-cover opacity-15"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/50" />
@@ -375,20 +379,31 @@ const navLinks = ["Inicio", "Productos", "Nosotros", "Preguntas", "Contacto"];
               {products.map((product) => (
                 <div
                   key={product.id}
-                  className="bg-card p-8 group hover:bg-primary transition-colors duration-300 cursor-default relative overflow-hidden"
+                  className="bg-card p-8 group hover:bg-primary transition-colors duration-300 cursor-default relative overflow-hidden flex flex-col"
                 >
                   {product.badge && (
-                    <span className="absolute top-6 right-6 bg-accent text-white text-[9px] font-black px-2 py-0.5 tracking-[0.2em] uppercase">
+                    <span className="absolute top-6 right-6 z-10 bg-accent text-white text-[9px] font-black px-2 py-0.5 tracking-[0.2em] uppercase">
                       {product.badge}
                     </span>
                   )}
 
                   <div className="mb-6">
-                    <div className="w-12 h-12 bg-primary/8 group-hover:bg-accent/20 transition-colors flex items-center justify-center mb-4">
-                      <span className="font-display font-black text-primary group-hover:text-accent text-xl transition-colors">
-                        {product.name.charAt(0)}
-                      </span>
-                    </div>
+                    {productImages[product.id] ? (
+                      <div className="-mx-8 -mt-8 mb-6 aspect-[4/3] overflow-hidden bg-secondary">
+                        <img
+                          src={productImages[product.id]}
+                          alt={product.name}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                    ) : (
+                      <div className="-mx-8 -mt-8 mb-6 aspect-[4/3] bg-primary/8 group-hover:bg-accent/20 transition-colors flex items-center justify-center">
+                        <span className="font-display font-black text-primary/30 group-hover:text-accent text-8xl transition-colors">
+                          {product.name.charAt(0)}
+                        </span>
+                      </div>
+                    )}
                     <span className="text-muted-foreground group-hover:text-white/40 text-[9px] uppercase tracking-[0.25em] transition-colors">
                       {product.category}
                     </span>
@@ -401,12 +416,22 @@ const navLinks = ["Inicio", "Productos", "Nosotros", "Preguntas", "Contacto"];
                     {product.description}
                   </p>
 
-                  <a
-                    href="#contacto"
-                    className="mt-6 flex items-center gap-2 text-accent text-[10px] font-bold uppercase tracking-widest hover:gap-3 transition-all cursor-pointer"
-                  >
-                    Solicitar información <ArrowRight size={11} />
-                  </a>
+                  <div className="mt-auto pt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <a
+                      href={productWhatsappLink(product.name)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] text-white text-[10px] font-bold uppercase tracking-widest px-4 py-2.5 transition-colors"
+                    >
+                      Pedir por WhatsApp <ArrowRight size={11} />
+                    </a>
+                    <a
+                      href="#contacto"
+                      className="flex items-center gap-2 text-accent text-[10px] font-bold uppercase tracking-widest hover:gap-3 transition-all"
+                    >
+                      Cotizar <ArrowRight size={11} />
+                    </a>
+                  </div>
                 </div>
               ))}
                </div>
@@ -466,6 +491,7 @@ Somos una microempresa colombiana dedicada a la fabricación y comercialización
                   <img
                     src="https://i.ibb.co/5xsG6X9b/Chat-GPT-Image-14-ago-2026-09-12-02.png"
                     alt="Equipo de trabajo en planta de fabricación"
+                    loading="lazy"
                     className="w-full h-full object-cover opacity-70 mix-blend-luminosity"
                   />
                   <div className="absolute inset-0 bg-primary/40" />
@@ -566,6 +592,7 @@ Somos una microempresa colombiana dedicada a la fabricación y comercialización
           <img
             src="https://i.ibb.co/fYv1pM4k/Chat-GPT-Image-13-ago-2026-10-30-02-p-m.png"
             alt="Productos químicos industriales en estantería"
+                    loading="lazy"
             className="w-full h-full object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-primary/50 flex items-center justify-center">
@@ -596,20 +623,26 @@ Somos una microempresa colombiana dedicada a la fabricación y comercialización
 
                 <div className="space-y-6">
                   {[
-                    { icon: Phone, label: "Teléfono", val: "314 896 1094" },
-                    { icon: Mail, label: "Correo electrónico", val: "distriwaipe2003@gmail.com" },
-                    { icon: MapPin, label: "Bodega", val: "Calle 34 # 2-67, Barrio Santander, Cali" },
-                    { icon: MapPin, label: "Oficina", val: "Carrera 4 # 70-69, Barrio Quintas de Salomia, Cali" },
+                    { icon: Phone, label: "Teléfono", val: "314 896 1094", href: "tel:+573148961094", hint: "Toque para llamar" },
+                    { icon: Mail, label: "Correo electrónico", val: "distriwaipe2003@gmail.com", href: "mailto:distriwaipe2003@gmail.com", hint: "Toque para escribir" },
+                    { icon: MapPin, label: "Bodega", val: "Calle 34 # 2-67, Barrio Santander, Cali", href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Calle 34 # 2-67, Santander, Cali, Valle del Cauca, Colombia"), hint: "Ver en Google Maps" },
+                    { icon: MapPin, label: "Oficina", val: "Carrera 4 # 70-69, Barrio Quintas de Salomia, Cali", href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Carrera 4 # 70-69, Quintas de Salomia, Cali, Valle del Cauca, Colombia"), hint: "Ver en Google Maps" },
                   ].map((item) => (
-                    <div key={item.label} className="flex items-start gap-4">
-                      <div className="w-10 h-10 bg-accent/10 flex items-center justify-center flex-shrink-0">
-                        <item.icon size={15} className="text-accent" />
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="flex items-start gap-4 group"
+                    >
+                      <div className="w-10 h-10 bg-accent/10 group-hover:bg-accent transition-colors flex items-center justify-center flex-shrink-0">
+                        <item.icon size={15} className="text-accent group-hover:text-white transition-colors" />
                       </div>
                       <div>
                         <div className="text-[9px] uppercase tracking-widest text-muted-foreground mb-0.5">{item.label}</div>
-                        <div className="font-medium text-primary text-sm">{item.val}</div>
+                        <div className="font-medium text-primary text-sm group-hover:text-accent transition-colors">{item.val}</div>
+                        <div className="text-accent text-[10px] mt-0.5">{item.hint} →</div>
                       </div>
-                    </div>
+                    </a>
                   ))}
                 </div>
 

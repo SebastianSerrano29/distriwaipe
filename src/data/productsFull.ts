@@ -70,7 +70,7 @@ export const productsFull = [
     presentations: ["Galón", "Caneca x 5 galones"],
   },
   {
-    id: 7,
+    id: 8,
     name: "Cintas Stretch",
     category: "Línea de empaque",
     badge: "LÍNEA",

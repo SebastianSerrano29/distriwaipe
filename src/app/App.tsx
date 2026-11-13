@@ -78,7 +78,7 @@ const benefits = [
   {
     icon: Truck,
     title: "Distribución Directa",
-    desc: "Realizamos servicio a domicilio totalmente gratiuto en Cali y sus alrededores, permitiendo conectar con el cliente facilmente.",
+    desc: "Realizamos servicio a domicilio totalmente gratuito en Cali y sus alrededores, para que reciba sus productos fácilmente.",
   },
   {
     icon: Award,
@@ -121,6 +121,7 @@ type FormData = {
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   useEffect(() => {
+    document.title = "Distriwaipe - Fabricación de Waipe y Solventes Industriales en Cali";
     if (window.location.hash) {
       const id = window.location.hash.replace("#", "");
       const el = document.getElementById(id);
@@ -171,7 +172,7 @@ const navLinks = ["Inicio", "Productos", "Nosotros", "Preguntas", "Contacto"];
       <style>{`
         @keyframes marquee {
           0% { transform: translateX(0); }
-          100% { transform: translateX(-33.333%); }
+          100% { transform: translateX(-25%); }
         }
         .animate-marquee { animation: marquee 18s linear infinite; }
         body { font-family: 'Inter', sans-serif; }
@@ -187,7 +188,7 @@ const navLinks = ["Inicio", "Productos", "Nosotros", "Preguntas", "Contacto"];
         <header className="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-sm border-b border-white/10">
           <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-accent flex items-center justify-center bg-[#eb6000]">
+              <div className="w-8 h-8 bg-accent flex items-center justify-center">
                 <span className="font-display font-black text-white text-sm tracking-tight">D</span>
               </div>
               <div className="leading-none">
@@ -279,12 +280,12 @@ const navLinks = ["Inicio", "Productos", "Nosotros", "Preguntas", "Contacto"];
             <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/50" />
           </div>
 
-          <div className="relative z-10 max-w-6xl mx-auto px-6 pt-24 pb-40 w-full">
+          <div className="relative z-10 max-w-6xl mx-auto px-6 pt-24 pb-12 md:pb-40 w-full">
             <div className="max-w-3xl">
               <div className="flex items-center gap-3 mb-8">
                 <div className="h-px w-10 bg-accent" />
                 <span className="text-accent text-[10px] font-bold tracking-[0.35em] uppercase">
-                  Fabricación & Distribución · Colombia
+                  Fabricación & Distribución · Cali, Colombia
                 </span>
               </div>
 
@@ -317,16 +318,16 @@ const navLinks = ["Inicio", "Productos", "Nosotros", "Preguntas", "Contacto"];
           </div>
 
           {/* Stats bar */}
-          <div className="absolute bottom-0 left-0 right-0 border-t border-white/10 bg-primary/80 backdrop-blur-sm">
+          <div className="relative md:absolute md:bottom-0 md:left-0 md:right-0 z-10 border-t border-white/10 bg-primary/80 backdrop-blur-sm">
             <div className="max-w-6xl mx-auto px-6">
-              <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
+              <div className="grid grid-cols-2 md:grid-cols-4 [&>*]:border-white/10 [&>*:nth-child(even)]:border-l md:[&>*:not(:first-child)]:border-l [&>*:nth-child(n+3)]:border-t md:[&>*:nth-child(n+3)]:border-t-0">
                 {[
-                  { num: "6+", label: "Líneas de producto" },
-                  { num: "100%", label: "Fabricación propia" },
+                  { num: "9", label: "Líneas de producto" },
+                  { num: "Waipe", label: "De fabricación propia" },
                   { num: "24h", label: "Tiempo de respuesta" },
-                  { num: "Colombia", label: "Distribución nacional" },
+                  { num: "Gratis", label: "Domicilio en Cali" },
                 ].map((s) => (
-                  <div key={s.label} className="py-5 px-6 text-center">
+                  <div key={s.label} className="py-5 px-2 md:px-6 text-center">
                     <div className="font-display font-black text-accent text-3xl leading-none">{s.num}</div>
                     <div className="text-white/40 text-[10px] uppercase tracking-[0.15em] mt-1">{s.label}</div>
                   </div>
@@ -344,7 +345,7 @@ const navLinks = ["Inicio", "Productos", "Nosotros", "Preguntas", "Contacto"];
                 key={i}
                 className="font-display font-bold text-white text-xs tracking-[0.25em] uppercase mx-6 inline-block"
               >
-                WAIPE TIPO CARPETA &nbsp;·&nbsp; WAIPE BLANCO &nbsp;·&nbsp; WYPALL-X70 &nbsp;·&nbsp; THINNER &nbsp;·&nbsp; VARSOL &nbsp;·&nbsp; ALCOHOL ISOPROPÍLICO &nbsp;·&nbsp; XILOL &nbsp;·&nbsp; PRODUCTOS DE ASEO &nbsp;·&nbsp;
+                WAIPE TIPO CARPETA &nbsp;·&nbsp; WAIPE BLANCO &nbsp;·&nbsp; WYPALL-X70 &nbsp;·&nbsp; THINNER &nbsp;·&nbsp; VARSOL &nbsp;·&nbsp; ALCOHOL ISOPROPÍLICO &nbsp;·&nbsp; XILOL &nbsp;·&nbsp; PRODUCTOS DE ASEO &nbsp;·&nbsp; CINTAS STRETCH &nbsp;·&nbsp;
               </span>
             ))}
           </div>
@@ -450,7 +451,7 @@ Somos una microempresa colombiana dedicada a la fabricación y comercialización
                     { label: "Fabricación propia", val: "Waipe carpeta & blanco" },
                     { label: "Comercialización", val: "Solventes & aseo" },
                     { label: "Mercado objetivo", val: "Industria & hogar" },
-                    { label: "Cobertura", val: "Colombia" },
+                    { label: "Cobertura", val: "Cali y alrededores" },
                   ].map((item) => (
                     <div key={item.label} className="border-l-2 border-accent pl-4">
                       <div className="text-[9px] uppercase tracking-widest text-muted-foreground mb-1">{item.label}</div>
@@ -617,7 +618,7 @@ Somos una microempresa colombiana dedicada a la fabricación y comercialización
                     <span className="text-accent font-bold block mb-1 text-xs uppercase tracking-widest">Horario de atención</span>
                     Lunes a viernes: 8:00 am – 5:00 pm
                     <br />
-                    Sábados: 8:00 am – 12:00 am
+                    Sábados: 8:00 am – 12:00 m.
                   </p>
                 </div>
               </div>
@@ -708,7 +709,7 @@ Somos una microempresa colombiana dedicada a la fabricación y comercialización
 
             <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between gap-4">
               <p className="text-white/25 text-[10px]">
-                © 2024 Distriwaipe. Todos los derechos reservados.
+                © {new Date().getFullYear()} Distriwaipe. Todos los derechos reservados.
               </p>
               <p className="text-white/25 text-[10px]">
                 Waipe tipo carpeta · Waipe blanco · Solventes · Productos de aseo · Colombia

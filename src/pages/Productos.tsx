@@ -9,6 +9,7 @@ export default function Productos() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    document.title = "Catálogo de Productos - Waipe, Solventes y Aseo | Distriwaipe";
   }, []);
 
   return (
@@ -119,6 +120,7 @@ export default function Productos() {
                   <img
                     src={product.image}
                     alt={product.name}
+                    loading={index === 0 ? "eager" : "lazy"}
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -170,7 +172,7 @@ export default function Productos() {
         <footer className="bg-primary border-t border-white/10 py-10">
           <div className="max-w-6xl mx-auto px-6 text-center">
             <p className="text-white/25 text-[10px]">
-              © 2024 WAIPE Industrial. Todos los derechos reservados.
+              © {new Date().getFullYear()} Distriwaipe. Todos los derechos reservados.
             </p>
           </div>
         </footer>

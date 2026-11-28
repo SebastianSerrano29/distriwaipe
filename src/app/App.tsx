@@ -18,7 +18,9 @@ import { usePageMeta } from "./seo";
 import { PAGES } from "../data/pages";
 import { generalWhatsappLink } from "./whatsapp";
 
-const TICKER = "WAIPE TIPO CARPETA · WAIPE BLANCO · WYPALL-X70 · THINNER · VARSOL · ALCOHOL ISOPROPÍLICO · XILOL · CINTAS STRETCH ·";
+const MOBILE_PRODUCTS = 3;
+
+const TICKER ="WAIPE TIPO CARPETA · WAIPE BLANCO · WYPALL-X70 · THINNER · VARSOL · ALCOHOL ISOPROPÍLICO · XILOL · CINTAS STRETCH ·";
 
 export default function App() {
   usePageMeta(PAGES.home);
@@ -38,7 +40,7 @@ export default function App() {
     <main>
       {/* ── PORTADA ── */}
       <section id="inicio" className="relative bg-primary pt-16 overflow-hidden [--bar:5.5rem]">
-        <div className="lg:absolute lg:top-16 lg:bottom-[var(--bar)] lg:right-0 lg:w-[62%]">
+        <div className="relative lg:absolute lg:top-16 lg:bottom-[var(--bar)] lg:right-0 lg:w-[62%]">
           <picture>
             <source media="(min-width: 1024px)" srcSet="/img/portada.webp" />
             <img
@@ -46,15 +48,17 @@ export default function App() {
               alt="Waipe, paños y solventes en bodega"
               // @ts-expect-error React 18 espera el atributo en minúsculas
               fetchpriority="high"
-              className="w-full aspect-[960/505] object-cover lg:h-full lg:aspect-auto lg:object-[55%_center]"
+              className="block w-full aspect-square sm:aspect-[16/9] max-h-[68svh] object-cover object-[50%_45%] lg:h-full lg:max-h-none lg:aspect-auto lg:object-[55%_center]"
             />
           </picture>
+          {/* Celular: la foto se funde con el azul en vez de cortarse en seco */}
+          <div className="lg:hidden absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-primary" />
           <div className="hidden lg:block absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-primary to-transparent" />
         </div>
 
-        <div className="relative max-w-6xl mx-auto px-6 pt-8 pb-10 lg:py-16">
+        <div className="relative max-w-6xl mx-auto px-6 -mt-6 pb-10 lg:mt-0 lg:py-16">
           <div className="max-w-xl">
-            <Eyebrow>Fabricantes en Cali, Colombia</Eyebrow>
+            <Eyebrow>Fabricantes en Cali</Eyebrow>
             <h1 className="font-display !font-black text-white !leading-[0.95] uppercase mb-5 !text-5xl md:!text-7xl">
               <span className="block">Limpieza</span>{" "}
               <span className="block text-accent">industrial</span>{" "}
@@ -135,8 +139,9 @@ export default function App() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visible.map((product) => (
-              <Reveal key={product.id} className="h-full">
+            {visible.map((product, index) => (
+              // En celular solo se muestran los 3 primeros; el resto está en el catálogo.
+              <Reveal key={product.id} className={`h-full ${index >= MOBILE_PRODUCTS ? "hidden md:block" : ""}`}>
                 <article className="group h-full bg-card flex flex-col border border-border hover:border-accent hover:shadow-xl transition-all duration-300">
                   <Link
                     to={`/productos#${product.slug}`}
@@ -170,8 +175,11 @@ export default function App() {
             ))}
           </div>
 
-          <div className="mt-10 text-center">
-            <Link to="/productos" className="btn btn-outline !px-8 !py-4">
+          <div className="mt-8 md:mt-10 text-center">
+            <Link to="/productos" className="md:hidden btn btn-accent w-full !py-4">
+              Ver los {productsFull.length} productos <ChevronRight size={16} aria-hidden="true" />
+            </Link>
+            <Link to="/productos" className="hidden md:inline-flex btn btn-outline !px-8 !py-4">
               Ver catálogo completo
             </Link>
           </div>

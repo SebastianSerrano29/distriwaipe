@@ -44,8 +44,9 @@ export default function AboutSection({ asPage = false }: { asPage?: boolean }) {
                 src="/img/equipo.webp"
                 alt="Equipo de trabajo en planta de fabricación"
                 loading="lazy"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover opacity-70 mix-blend-luminosity"
               />
+              <div className="absolute inset-0 bg-primary/40" />
             </div>
             <div className="absolute -bottom-5 -left-3 md:-left-5 bg-accent text-white p-5 w-36">
               <div className="font-display font-black text-4xl leading-none">100%</div>

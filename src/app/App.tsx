@@ -16,12 +16,12 @@ import FaqSection from "./sections/FaqSection";
 import { usePageMeta } from "./seo";
 import { generalWhatsappLink } from "./whatsapp";
 
-const TICKER = "WAIPE TIPO CARPETA · WAIPE BLANCO · WYPALL-X70 · THINNER · VARSOL · ALCOHOL ISOPROPÍLICO · XILOL · PRODUCTOS DE ASEO · CINTAS STRETCH ·";
+const TICKER = "WAIPE TIPO CARPETA · WAIPE BLANCO · WYPALL-X70 · THINNER · VARSOL · ALCOHOL ISOPROPÍLICO · XILOL · CINTAS STRETCH ·";
 
 export default function App() {
   usePageMeta({
     title: "Distriwaipe - Fabricación de Waipe y Solventes Industriales en Cali",
-    description: "Fabricamos y distribuimos waipe tipo carpeta, waipe blanco, Wypall-X70, Thinner, Varsol, Xilol y productos de aseo en Cali, Colombia. Domicilio gratis en Cali.",
+    description: "Fabricamos y distribuimos waipe tipo carpeta, waipe blanco, Wypall-X70, Thinner, Varsol, Xilol y cintas stretch en Cali, Colombia. Domicilio gratis en Cali.",
     path: "/",
   });
 
@@ -45,10 +45,10 @@ export default function App() {
             <source media="(min-width: 1024px)" srcSet="/img/portada.webp" />
             <img
               src="/img/portada-movil.webp"
-              alt="Waipe, paños y productos de limpieza industrial en bodega"
+              alt="Waipe, paños y solventes en bodega"
               // @ts-expect-error React 18 espera el atributo en minúsculas
               fetchpriority="high"
-              className="w-full aspect-[960/415] object-cover lg:h-full lg:aspect-auto lg:object-[30%_center]"
+              className="w-full aspect-[960/505] object-cover lg:h-full lg:aspect-auto lg:object-[55%_center]"
             />
           </picture>
           <div className="hidden lg:block absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-primary to-transparent" />
@@ -63,7 +63,7 @@ export default function App() {
               <span className="block">de alto rendimiento</span>
             </h1>
             <p className="text-white/85 text-base md:text-lg leading-relaxed mb-8 max-w-md">
-              Waipe de fabricación propia, solventes, diluyentes y productos de aseo. Pida desde una
+              Waipe de fabricación propia, solventes y diluyentes. Pida desde una
               unidad, al detal o al por mayor.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">

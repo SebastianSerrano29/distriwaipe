@@ -6,7 +6,7 @@ import { usePageMeta } from "../app/seo";
 export default function Nosotros() {
   usePageMeta({
     title: "Quiénes somos - Fabricantes de waipe en Cali | Distriwaipe",
-    description: "Distriwaipe es una microempresa colombiana que fabrica waipe en Cali desde 2003 y comercializa solventes y productos de aseo.",
+    description: "Distriwaipe es una microempresa colombiana que fabrica waipe en Cali desde 2003 y comercializa solventes y diluyentes.",
     path: "/nosotros",
   });
 

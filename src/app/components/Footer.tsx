@@ -10,7 +10,7 @@ export default function Footer() {
           <div>
             <Logo className="h-16" />
             <p className="mt-4 max-w-xs leading-relaxed">
-              Waipe tipo carpeta, waipe blanco, solventes y productos de aseo en Cali, Colombia.
+              Waipe tipo carpeta, waipe blanco y solventes en Cali, Colombia.
             </p>
           </div>
 

@@ -6,8 +6,8 @@ import { usePageMeta } from "../app/seo";
 
 export default function Productos() {
   usePageMeta({
-    title: "Catálogo de Productos - Waipe, Solventes y Aseo | Distriwaipe",
-    description: "Catálogo de Distriwaipe en Cali: waipe tipo carpeta y blanco, Wypall-X70, Thinner, Varsol, alcohol isopropílico, Xilol, aseo general y cintas stretch, con sus presentaciones.",
+    title: "Catálogo de Productos - Waipe y Solventes | Distriwaipe",
+    description: "Catálogo de Distriwaipe en Cali: waipe tipo carpeta y blanco, Wypall-X70, Thinner, Varsol, alcohol isopropílico, Xilol y cintas stretch, con sus presentaciones.",
     path: "/productos",
   });
 

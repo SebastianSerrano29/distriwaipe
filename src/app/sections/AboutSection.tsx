@@ -26,7 +26,7 @@ export default function AboutSection({ asPage = false }: { asPage?: boolean }) {
             <dl className="grid grid-cols-2 gap-4">
               {[
                 { label: "Fabricación propia", val: "Waipe carpeta & blanco" },
-                { label: "Comercialización", val: "Solventes & aseo" },
+                { label: "Comercialización", val: "Solventes & diluyentes" },
                 { label: "Mercado objetivo", val: "Industria & hogar" },
                 { label: "Cobertura", val: "Cali y alrededores" },
               ].map((item) => (

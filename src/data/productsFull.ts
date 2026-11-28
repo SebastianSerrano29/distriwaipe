@@ -1,7 +1,7 @@
 // Lista única de productos: se usa en el inicio, en el catálogo y en la cotización.
 // Para cambiar un texto, una foto o una presentación, hágalo solo aquí.
 
-export const PRODUCT_GROUPS = ["Waipe y paños", "Solventes", "Aseo y empaque"] as const;
+export const PRODUCT_GROUPS = ["Waipe y paños", "Solventes", "Empaque"] as const;
 export type ProductGroup = (typeof PRODUCT_GROUPS)[number];
 
 export type Product = {
@@ -104,21 +104,9 @@ export const productsFull: Product[] = [
     presentations: ["Galón", "Caneca x 5 galones"],
   },
   {
-    id: 6,
-    slug: "aseo-general",
-    group: "Aseo y empaque",
-    name: "Aseo General",
-    category: "Línea de Limpieza",
-    badge: "LÍNEA",
-    shortDescription: "Línea completa de productos de aseo para entornos industriales, comerciales y domésticos. Desengrasantes, multiusos y más.",
-    fullDescription: "Línea completa de productos de aseo para entornos industriales, comerciales y domésticos. Desengrasantes, multiusos y más. Cuéntenos qué necesita y le cotizamos.",
-    image: null,
-    presentations: [],
-  },
-  {
     id: 8,
     slug: "cintas-stretch",
-    group: "Aseo y empaque",
+    group: "Empaque",
     name: "Cintas Stretch",
     category: "Embalaje Industrial",
     badge: null,

@@ -10,30 +10,28 @@ import WhatsAppIcon from "./components/WhatsAppIcon";
 import AboutSection from "./sections/AboutSection";
 import BenefitsSection from "./sections/BenefitsSection";
 import ContactSection from "./sections/ContactSection";
-import CtaBand from "./sections/CtaBand";
 import Eyebrow from "./sections/Eyebrow";
 import FaqSection from "./sections/FaqSection";
+import SectorsSection from "./sections/SectorsSection";
+import CountUp from "./components/CountUp";
 import { usePageMeta } from "./seo";
+import { PAGES } from "../data/pages";
 import { generalWhatsappLink } from "./whatsapp";
 
 const TICKER = "WAIPE TIPO CARPETA · WAIPE BLANCO · WYPALL-X70 · THINNER · VARSOL · ALCOHOL ISOPROPÍLICO · XILOL · CINTAS STRETCH ·";
 
 export default function App() {
-  usePageMeta({
-    title: "Distriwaipe - Fabricación de Waipe y Solventes Industriales en Cali",
-    description: "Fabricamos y distribuimos waipe tipo carpeta, waipe blanco, Wypall-X70, Thinner, Varsol, Xilol y cintas stretch en Cali, Colombia. Domicilio gratis en Cali.",
-    path: "/",
-  });
+  usePageMeta(PAGES.home);
 
   const [group, setGroup] = useState<ProductGroup | "Todos">("Todos");
   const visible = productsFull.filter((p) => group === "Todos" || p.group === group);
   const years = yearsInBusiness();
 
   const highlights = [
-    { icon: Truck, title: "Domicilio gratis", text: "En Cali y alrededores" },
-    { icon: Award, title: `${years} años`, text: "De experiencia, desde 2003" },
-    { icon: Factory, title: "Fabricantes", text: "De waipe carpeta y blanco" },
-    { icon: Clock, title: "24 horas", text: "Hábiles para responderle" },
+    { icon: Truck, key: "domicilio", title: <>Domicilio gratis</>, text: "En Cali y alrededores" },
+    { icon: Award, key: "anos", title: <><CountUp to={years} /> años</>, text: "De experiencia, desde 2003" },
+    { icon: Factory, key: "fabricantes", title: <>Fabricantes</>, text: "De waipe carpeta y blanco" },
+    { icon: Clock, key: "horas", title: <><CountUp to={24} /> horas</>, text: "Hábiles para responderle" },
   ];
 
   return (
@@ -80,7 +78,7 @@ export default function App() {
         <div className="relative border-t border-white/15 bg-primary lg:h-[var(--bar)] lg:flex lg:items-center">
           <ul className="w-full max-w-6xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-5 py-5">
             {highlights.map((h) => (
-              <li key={h.title} className="flex items-center gap-3">
+              <li key={h.key} className="flex items-center gap-3">
                 <h.icon size={28} strokeWidth={1.5} className="text-accent shrink-0" aria-hidden="true" />
                 <span>
                   <span className="block font-display font-black uppercase text-white text-xl leading-none">{h.title}</span>
@@ -104,7 +102,7 @@ export default function App() {
       </div>
 
       {/* ── PRODUCTOS ── */}
-      <section id="productos" className="py-20 bg-background">
+      <section id="productos" className="py-20 bg-background bg-texture">
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
             <div>
@@ -182,8 +180,8 @@ export default function App() {
 
       <AboutSection />
       <BenefitsSection />
+      <SectorsSection />
       <FaqSection />
-      <CtaBand />
       <ContactSection />
     </main>
   );

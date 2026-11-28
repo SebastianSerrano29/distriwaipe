@@ -1,10 +1,14 @@
 import { Link } from "react-router";
 import { EMAIL, HOURS, OFFICE, PHONE_DISPLAY, PHONE_TEL, WAREHOUSE } from "../../data/company";
 import { Logo, NAV_LINKS } from "./Header";
+import OpenStatus from "./OpenStatus";
+import WaveDivider from "./WaveDivider";
 
 export default function Footer() {
   return (
-    <footer className="bg-primary border-t border-white/10 pt-14 pb-24 md:pb-10 text-white/75 text-sm">
+    <>
+    <WaveDivider top="var(--background)" bottom="var(--primary)" />
+    <footer className="bg-primary pt-8 pb-24 md:pb-10 text-white/75 text-sm">
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
@@ -33,13 +37,16 @@ export default function Footer() {
             {HOURS.map((h) => (
               <p key={h}>{h}</p>
             ))}
+            <OpenStatus className="text-white" />
           </div>
         </div>
 
-        <p className="border-t border-white/10 mt-10 pt-6 text-xs text-white/60">
-          © {new Date().getFullYear()} Distriwaipe. Todos los derechos reservados.
-        </p>
+        <div className="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/60">
+          <p>© {new Date().getFullYear()} Distriwaipe. Todos los derechos reservados.</p>
+          <Link to="/privacidad" className="hover:text-white underline">Política de tratamiento de datos</Link>
+        </div>
       </div>
     </footer>
+    </>
   );
 }

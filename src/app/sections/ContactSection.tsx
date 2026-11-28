@@ -1,6 +1,8 @@
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { EMAIL, HOURS, OFFICE, PHONE_DISPLAY, PHONE_TEL, WAREHOUSE } from "../../data/company";
 import ContactForm from "../components/ContactForm";
+import LocationsMap from "../components/LocationsMap";
+import OpenStatus from "../components/OpenStatus";
 import Eyebrow from "./Eyebrow";
 
 export default function ContactSection({ asPage = false }: { asPage?: boolean }) {
@@ -8,7 +10,8 @@ export default function ContactSection({ asPage = false }: { asPage?: boolean })
 
   return (
       <section id="contacto" className="py-20 bg-background">
-        <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
+        <div className="max-w-6xl mx-auto px-6">
+        <div className="grid lg:grid-cols-2 gap-16">
           <div>
             <Eyebrow>Contacto</Eyebrow>
             <Title className="font-display !font-black text-primary !text-4xl md:!text-5xl uppercase !leading-none mb-6">
@@ -39,6 +42,7 @@ export default function ContactSection({ asPage = false }: { asPage?: boolean })
                     <span className="block text-xs uppercase tracking-wider text-muted-foreground">{item.label}</span>
                     <span className="block font-medium text-primary group-hover:text-accent transition-colors break-words">{item.val}</span>
                     <span className="inline-flex items-center gap-1 text-accent text-xs">{item.hint} <ArrowRight size={12} aria-hidden="true" /></span>
+                    {item.href === PHONE_TEL && <OpenStatus className="flex mt-1.5 text-primary" />}
                   </span>
                 </a>
               ))}
@@ -49,10 +53,13 @@ export default function ContactSection({ asPage = false }: { asPage?: boolean })
               {HOURS.map((h) => (
                 <span key={h} className="block">{h}</span>
               ))}
+              <OpenStatus className="mt-3 text-white" />
             </div>
           </div>
 
           <ContactForm />
+        </div>
+        <LocationsMap />
         </div>
       </section>
   );

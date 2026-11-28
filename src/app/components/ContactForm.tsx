@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, X } from "lucide-react";
+import { Link } from "react-router";
 import { formatLines, useQuote } from "../quote";
 import { whatsappLink } from "../whatsapp";
 import WhatsAppIcon from "./WhatsAppIcon";
@@ -116,7 +117,9 @@ export default function ContactForm() {
       </div>
 
       <p className="text-muted-foreground text-xs">
-        Al recibir su mensaje, le respondemos en menos de 24 horas hábiles.
+        Al recibir su mensaje, le respondemos en menos de 24 horas hábiles. Usamos sus datos solo
+        para atender su solicitud (
+        <Link to="/privacidad" className="underline hover:text-accent">política de datos</Link>).
       </p>
     </form>
   );

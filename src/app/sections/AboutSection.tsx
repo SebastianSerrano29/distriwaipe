@@ -1,3 +1,4 @@
+import CountUp from "../components/CountUp";
 import Reveal from "../components/Reveal";
 import Eyebrow from "./Eyebrow";
 
@@ -49,7 +50,7 @@ export default function AboutSection({ asPage = false }: { asPage?: boolean }) {
               <div className="absolute inset-0 bg-primary/40" />
             </div>
             <div className="absolute -bottom-5 -left-3 md:-left-5 bg-accent text-white p-5 w-36">
-              <div className="font-display font-black text-4xl leading-none">100%</div>
+              <div className="font-display font-black text-4xl leading-none"><CountUp to={100} />%</div>
               <div className="text-xs uppercase tracking-wider mt-1">Fabricación nacional</div>
             </div>
           </Reveal>

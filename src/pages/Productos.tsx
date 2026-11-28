@@ -2,18 +2,16 @@ import { productsFull } from "../data/productsFull";
 import ProductActions from "../app/components/ProductActions";
 import ProductPhoto from "../app/components/ProductPhoto";
 import Reveal from "../app/components/Reveal";
+import WaveDivider from "../app/components/WaveDivider";
 import { usePageMeta } from "../app/seo";
+import { PAGES } from "../data/pages";
 
 export default function Productos() {
-  usePageMeta({
-    title: "Catálogo de Productos - Waipe y Solventes | Distriwaipe",
-    description: "Catálogo de Distriwaipe en Cali: waipe tipo carpeta y blanco, Wypall-X70, Thinner, Varsol, alcohol isopropílico, Xilol y cintas stretch, con sus presentaciones.",
-    path: "/productos",
-  });
+  usePageMeta(PAGES.productos);
 
   return (
     <main className="pt-16">
-      <section className="py-14 bg-primary">
+      <section className="pt-14 pb-6 bg-primary">
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex items-center gap-3 mb-4">
             <span className="h-px w-8 bg-accent" />
@@ -32,7 +30,8 @@ export default function Productos() {
         </div>
       </section>
 
-      <section className="py-16 bg-background">
+      <WaveDivider top="var(--primary)" bottom="var(--background)" />
+      <section className="pt-10 pb-16 bg-background">
         <div className="max-w-6xl mx-auto px-6 space-y-16">
           {productsFull.map((product, index) => (
             <article id={product.slug} key={product.id}>

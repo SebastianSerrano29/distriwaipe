@@ -1,20 +1,17 @@
 import AboutSection from "../app/sections/AboutSection";
 import BenefitsSection from "../app/sections/BenefitsSection";
-import CtaBand from "../app/sections/CtaBand";
+import SectorsSection from "../app/sections/SectorsSection";
 import { usePageMeta } from "../app/seo";
+import { PAGES } from "../data/pages";
 
 export default function Nosotros() {
-  usePageMeta({
-    title: "Quiénes somos - Fabricantes de waipe en Cali | Distriwaipe",
-    description: "Distriwaipe es una microempresa colombiana que fabrica waipe en Cali desde 2003 y comercializa solventes y diluyentes.",
-    path: "/nosotros",
-  });
+  usePageMeta(PAGES.nosotros);
 
   return (
     <main className="pt-16">
       <AboutSection asPage />
       <BenefitsSection />
-      <CtaBand />
+      <SectorsSection />
     </main>
   );
 }

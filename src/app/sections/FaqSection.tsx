@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import WaveDivider from "../components/WaveDivider";
 import Eyebrow from "./Eyebrow";
 
 const faqs = [
@@ -13,16 +14,19 @@ export default function FaqSection({ asPage = false }: { asPage?: boolean }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const Title = asPage ? "h1" : "h2";
 
+  // Fondo azul oscuro; en el inicio lleva ondas arriba y abajo, en su propia página solo abajo.
   return (
-      <section id="preguntas" className="py-20 bg-background">
+    <>
+      {!asPage && <WaveDivider top="var(--background)" bottom="var(--primary)" />}
+      <section id="preguntas" className={`${asPage ? "pt-16" : "pt-10"} pb-16 bg-primary`}>
         <div className="max-w-3xl mx-auto px-6">
           <div className="text-center mb-12">
             <Eyebrow center>Dudas frecuentes</Eyebrow>
-            <Title className="font-display !font-black text-primary !text-4xl md:!text-5xl uppercase !leading-none">
+            <Title className="font-display !font-black text-white !text-4xl md:!text-5xl uppercase !leading-none">
               Preguntas <span className="text-accent">frecuentes</span>
             </Title>
           </div>
-          <div className="space-y-px bg-border">
+          <div className="space-y-px bg-white/10 shadow-2xl shadow-black/20">
             {faqs.map((faq, index) => {
               const open = openFaq === index;
               return (
@@ -46,5 +50,7 @@ export default function FaqSection({ asPage = false }: { asPage?: boolean }) {
           </div>
         </div>
       </section>
+      <WaveDivider top="var(--primary)" bottom="var(--background)" />
+    </>
   );
 }

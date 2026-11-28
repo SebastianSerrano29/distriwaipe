@@ -1,5 +1,6 @@
 import { Award, Clock, Shield, Truck } from "lucide-react";
 import Reveal from "../components/Reveal";
+import WaveDivider from "../components/WaveDivider";
 import Eyebrow from "./Eyebrow";
 
 const benefits = [
@@ -11,7 +12,9 @@ const benefits = [
 
 export default function BenefitsSection() {
   return (
-      <section className="py-20 bg-primary">
+    <>
+      <WaveDivider top="var(--secondary)" bottom="var(--primary)" />
+      <section className="pt-10 pb-16 bg-primary">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
             <Eyebrow center>Por qué elegirnos</Eyebrow>
@@ -35,5 +38,7 @@ export default function BenefitsSection() {
           </div>
         </div>
       </section>
+      <WaveDivider top="var(--primary)" bottom="var(--background)" />
+    </>
   );
 }

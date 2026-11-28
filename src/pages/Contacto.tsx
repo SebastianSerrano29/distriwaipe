@@ -1,12 +1,9 @@
 import ContactSection from "../app/sections/ContactSection";
 import { usePageMeta } from "../app/seo";
+import { PAGES } from "../data/pages";
 
 export default function Contacto() {
-  usePageMeta({
-    title: "Contacto y cotizaciones en Cali | Distriwaipe",
-    description: "Cotice waipe, solventes y cintas stretch. Teléfono 314 896 1094, bodega y oficina en Cali.",
-    path: "/contacto",
-  });
+  usePageMeta(PAGES.contacto);
 
   return (
     <main className="pt-16">

@@ -13,6 +13,7 @@ import Contacto from "./pages/Contacto.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Nosotros from "./pages/Nosotros.tsx";
 import Preguntas from "./pages/Preguntas.tsx";
+import Privacidad from "./pages/Privacidad.tsx";
 import Productos from "./pages/Productos.tsx";
 import "./styles/index.css";
 
@@ -45,6 +46,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/nosotros" element={<Nosotros />} />
           <Route path="/preguntas" element={<Preguntas />} />
           <Route path="/contacto" element={<Contacto />} />
+          <Route path="/privacidad" element={<Privacidad />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />

@@ -13,7 +13,7 @@
   --secondary: #e4e0d6;
   --secondary-foreground: #141414;
   --muted: #dedad0;
-  --muted-foreground: #7a7568;
+  --muted-foreground: #5c574b;
   --accent: #e85d04;
   --accent-foreground: #ffffff;
   --destructive: #d4183d;
@@ -178,4 +178,60 @@
     font-weight: var(--font-weight-normal);
     line-height: 1.5;
   }
+}
+
+/* ── Estilos propios de Distriwaipe ── */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; }
+  section[id], article[id] { scroll-margin-top: 4rem; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-thumb { background: #e85d04; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+}
+
+@layer components {
+  .font-display { font-family: 'Barlow Condensed', sans-serif; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.1rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #c94f00; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: #2c416f; }
+  .btn-whatsapp { background: #128c4b; color: #fff; }
+  .btn-whatsapp:hover { background: #0e743e; }
+  .btn-outline { border: 1px solid var(--primary); color: var(--primary); }
+  .btn-outline:hover { background: var(--primary); color: #fff; }
+  .btn-light { background: #fff; color: var(--primary); }
+  .btn-light:hover { background: #f0ede5; }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  .animate-marquee { animation: marquee 30s linear infinite; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-marquee { animation: none; }
 }

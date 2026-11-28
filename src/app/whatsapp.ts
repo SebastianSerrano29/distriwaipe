@@ -10,3 +10,7 @@ export function productWhatsappLink(productName: string) {
     `¡Hola! Me interesa el producto *${productName}*. ¿Me pueden dar precio y disponibilidad?`
   );
 }
+
+export const generalWhatsappLink = whatsappLink(
+  "¡Hola! Quiero más información sobre sus productos."
+);

@@ -1,30 +1,26 @@
 import { useState } from "react";
 import { ClipboardList, Menu, X } from "lucide-react";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { useQuote } from "../quote";
 
 export const NAV_LINKS = [
-  { label: "Inicio", to: "/#inicio" },
+  { label: "Inicio", to: "/" },
   { label: "Productos", to: "/productos" },
-  { label: "Nosotros", to: "/#nosotros" },
-  { label: "Preguntas", to: "/#preguntas" },
-  { label: "Contacto", to: "/#contacto" },
+  { label: "Nosotros", to: "/nosotros" },
+  { label: "Preguntas", to: "/preguntas" },
+  { label: "Contacto", to: "/contacto" },
 ];
 
-export function Logo() {
+export function Logo({ className = "h-12" }: { className?: string }) {
   return (
-    <Link to="/#inicio" className="flex items-center gap-3" aria-label="Distriwaipe, ir al inicio">
-      <span className="w-9 h-9 bg-accent flex items-center justify-center font-display font-black text-white text-lg">
-        D
-      </span>
-      <span className="leading-none">
-        <span className="block font-display font-black text-white text-xl tracking-[0.2em] uppercase">
-          Distriwaipe
-        </span>
-        <span className="block text-white/70 text-[11px] tracking-[0.18em] uppercase">
-          Fabricación de waipe
-        </span>
-      </span>
+    <Link to="/" className="inline-block shrink-0">
+      <img
+        src="/img/logo.png"
+        alt="Distriwaipe, fabricación de waipe: ir al inicio"
+        width={409}
+        height={103}
+        className={`${className} w-auto`}
+      />
     </Link>
   );
 }
@@ -41,13 +37,18 @@ export default function Header() {
 
         <nav className="hidden lg:flex items-center gap-7">
           {NAV_LINKS.map((link) => (
-            <Link
+            <NavLink
               key={link.label}
               to={link.to}
-              className="text-white/80 hover:text-white text-[13px] font-medium tracking-[0.12em] uppercase transition-colors"
+              end
+              className={({ isActive }) =>
+                `py-1 border-b-2 text-[13px] font-medium tracking-[0.12em] uppercase transition-colors ${
+                  isActive ? "text-white border-accent" : "text-white/80 border-transparent hover:text-white"
+                }`
+              }
             >
               {link.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
 
@@ -80,16 +81,21 @@ export default function Header() {
       {mobileOpen && (
         <nav className="lg:hidden bg-primary border-t border-white/10 px-6 py-3 flex flex-col">
           {NAV_LINKS.map((link) => (
-            <Link
+            <NavLink
               key={link.label}
               to={link.to}
+              end
               onClick={close}
-              className="py-3 text-white/90 text-sm tracking-widest uppercase border-b border-white/10"
+              className={({ isActive }) =>
+                `py-3 text-sm tracking-widest uppercase border-b border-white/10 ${
+                  isActive ? "text-accent font-bold" : "text-white/90"
+                }`
+              }
             >
               {link.label}
-            </Link>
+            </NavLink>
           ))}
-          <Link to="/#contacto" onClick={close} className="btn btn-accent mt-4 mb-2">
+          <Link to="/contacto" onClick={close} className="btn btn-accent mt-4 mb-2">
             Cotizar ahora
           </Link>
         </nav>

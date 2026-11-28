@@ -130,7 +130,7 @@ export default function QuotePanel() {
               <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp w-full">
                 <WhatsAppIcon size={18} /> Enviar por WhatsApp
               </a>
-              <Link to="/#contacto" onClick={() => setOpen(false)} className="btn btn-outline w-full">
+              <Link to="/contacto" onClick={() => setOpen(false)} className="btn btn-outline w-full">
                 Completar con mis datos
               </Link>
               <button type="button" onClick={clear} className="w-full !text-sm text-muted-foreground underline">
